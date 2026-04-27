@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML System Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="header">
+        <h1>System Monitoring Dashboard</h1>
+        <div class="status-badge">Live Monitoring Active ✅</div>
+    </div>
+
+    <div class="card">
+        <input type="number" id="cpu" placeholder="CPU %" />
+        <input type="number" id="memory" placeholder="Memory %" />
+        <input type="number" id="disk" placeholder="Disk %" />
+        <input type="number" id="network" placeholder="Network %" />
+        <button onclick="sendData()">Predict</button>
+        <button onclick="autoDetect(event)">Auto Detect System</button>
+    </div>
+
+    <div class="result">
+        <h2>Prediction: <span id="prediction"></span></h2>
+        <h2>Risk Level: <span id="risk"></span></h2>
+    </div>
+
+    <canvas id="chart"></canvas>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
